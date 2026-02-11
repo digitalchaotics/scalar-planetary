@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalar Planetary — 3D/4D Fractal Flythrough</title>
+    <meta name="description" content="Real-time GPU-rendered flythroughs of 3D and 4D fractals including Mandelbulb, Mandelbox, Julia sets, Menger Sponge, and Sierpinski tetrahedra.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading screen -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Compiling fractal shaders…</div>
+    </div>
+
+    <!-- Main canvas -->
+    <canvas id="fractal-canvas"></canvas>
+
+    <!-- HUD overlay -->
+    <div id="hud">
+        <div id="hud-left">
+            <div class="hud-title">SCALAR PLANETARY</div>
+            <div class="hud-subtitle">Fractal Flythrough Engine</div>
+        </div>
+        <div id="hud-right">
+            <span id="fps">-- FPS</span>
+            <span class="hud-divider">|</span>
+            <span id="render-scale">100%</span>
+            <span class="hud-divider">|</span>
+            <span class="hud-key">H</span> Help
+            <span class="hud-divider">|</span>
+            <span class="hud-key">Tab</span> Panel
+        </div>
+    </div>
+
+    <!-- Control panel sidebar -->
+    <div id="panel-wrapper">
+        <div id="controls">
+            <!-- Populated by ui.js -->
+        </div>
+    </div>
+
+    <!-- Help overlay -->
+    <div id="help-overlay">
+        <div class="help-card">
+            <h2>Controls</h2>
+            <div class="help-grid">
+                <div class="help-row">
+                    <span class="hud-key">Tab</span>
+                    <span>Toggle control panel</span>
+                </div>
+                <div class="help-row">
+                    <span class="hud-key">H</span>
+                    <span>Toggle this help</span>
+                </div>
+                <div class="help-row">
+                    <span class="hud-key">W A S D</span>
+                    <span>Move (manual mode)</span>
+                </div>
+                <div class="help-row">
+                    <span class="hud-key">Space / Shift</span>
+                    <span>Up / Down</span>
+                </div>
+                <div class="help-row">
+                    <span class="hud-key">Mouse</span>
+                    <span>Look around (click canvas to lock)</span>
+                </div>
+            </div>
+            <p class="help-hint">Disable Autopilot in the Camera section for manual flight.</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
